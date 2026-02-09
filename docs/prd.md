@@ -61,7 +61,7 @@ The home page must display all core features including:
 
 ### 3.3 Visual Elements
 - Layered gradient backgrounds with geometric hexagon patterns
-- Background images
+- One background image
 - Video transitions
 - Subtle parallax effect on scroll for depth
 - Avoid generic purple gradients and common fonts
