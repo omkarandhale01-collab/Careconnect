@@ -60,18 +60,26 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
+    <div 
+      className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
+      style={{
+        backgroundImage: `linear-gradient(rgba(0, 59, 76, 0.88), rgba(0, 109, 119, 0.92)), url('https://miaoda-site-img.s3cdn.medo.dev/images/KLing_568060ca-2da7-4917-9cf7-23cbcde42578.jpg')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      {/* Animated overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 animate-pulse" style={{ animationDuration: '3s' }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
       
       <motion.div
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
         className="w-full max-w-md relative z-10"
       >
-        <Card className="card-healthcare bg-card/80 backdrop-blur-xl border-primary/30">
+        <Card className="card-healthcare bg-card/95 backdrop-blur-xl border-primary/30 shadow-2xl">
           <CardHeader className="space-y-1 text-center pb-8">
             <motion.div 
               className="flex justify-center mb-6"
