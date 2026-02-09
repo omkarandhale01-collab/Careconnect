@@ -31,6 +31,14 @@ Support three theme modes:
 - Light Mode
 - System Default (automatically follows user's system preference)
 
+### 2.6 Home Page Features
+The home page must display all core features including:
+- Book Appointments functionality
+- Track Prescriptions functionality
+- Access Records functionality
+- Login System access
+- Theme Mode toggle
+
 ## 3. Design Requirements
 
 ### 3.1 Typography
@@ -69,3 +77,10 @@ Support three theme modes:
 - Header: Primary color text with Fira Sans font, 2.5rem font size
 - Smooth transitions (0.3s ease) for interactive elements
 - Theme toggle button for switching between dark mode, light mode, and system default
+
+## 4. Reference Files
+1. Screenshot 2026-02-09 110908.png
+2. Screenshot 2026-02-09 111017.png
+3. Screenshot 2026-02-09 110950.png
+4. Screenshot 2026-02-09 111003.png
+5. Screenshot 2026-02-09 110936.png
