@@ -74,10 +74,15 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-      {/* Background Video/Image */}
-      <div className="absolute inset-0 z-0">
+      {/* Background Video/Image with animation */}
+      <motion.div 
+        className="absolute inset-0 z-0"
+        initial={{ scale: 1.1, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      >
         <div 
-          className="absolute inset-0"
+          className="absolute inset-0 transition-all duration-1000"
           style={{
             backgroundImage: `linear-gradient(rgba(0, 59, 76, 0.88), rgba(0, 109, 119, 0.92)), url('https://miaoda-site-img.s3cdn.medo.dev/images/KLing_60810661-dace-4806-899b-e48cd84aa2e0.jpg')`,
             backgroundSize: 'cover',
@@ -85,12 +90,39 @@ export default function Home() {
             backgroundAttachment: 'fixed'
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 animate-pulse-slow" />
+      </motion.div>
 
-      {/* Decorative Elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-accent/20 rounded-full blur-3xl pointer-events-none z-10 animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none z-10 animate-pulse" style={{ animationDelay: '1s' }} />
+      {/* Decorative Elements with animation */}
+      <motion.div 
+        className="absolute top-20 right-10 w-72 h-72 bg-accent/20 rounded-full blur-3xl pointer-events-none z-10"
+        animate={{ 
+          scale: [1, 1.2, 1],
+          opacity: [0.2, 0.3, 0.2],
+          x: [0, 20, 0],
+          y: [0, -20, 0]
+        }}
+        transition={{
+          duration: 8,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "easeInOut"
+        }}
+      />
+      <motion.div 
+        className="absolute bottom-20 left-10 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none z-10"
+        animate={{ 
+          scale: [1, 1.3, 1],
+          opacity: [0.1, 0.2, 0.1],
+          x: [0, -30, 0],
+          y: [0, 20, 0]
+        }}
+        transition={{
+          duration: 10,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "easeInOut",
+          delay: 1
+        }}
+      />
       
       {/* Hero Section */}
       <motion.section
@@ -157,26 +189,44 @@ export default function Home() {
           >
             {user ? (
               <Link to="/dashboard">
-                <Button size="lg" className="btn-primary text-lg px-10 py-7 text-base font-semibold">
-                  Go to Dashboard
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Button size="lg" className="btn-primary text-lg px-10 py-7 text-base font-semibold">
+                    Go to Dashboard
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </motion.div>
               </Link>
             ) : (
               <>
                 <Link to="/register">
-                  <Button size="lg" className="btn-accent text-lg px-10 py-7 text-base font-semibold">
-                    Get Started Free
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Button size="lg" className="btn-accent text-lg px-10 py-7 text-base font-semibold">
+                      Get Started Free
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  </motion.div>
                 </Link>
                 <Link to="/login">
-                  <Button 
-                    size="lg" 
-                    className="text-lg px-10 py-7 text-base font-semibold border-2 border-white bg-white/10 text-white hover:bg-white hover:text-primary transition-smooth shadow-2xl backdrop-blur-sm"
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    Login
-                  </Button>
+                    <Button 
+                      size="lg" 
+                      className="text-lg px-10 py-7 text-base font-semibold border-2 border-white bg-white/10 text-white hover:bg-white hover:text-primary transition-smooth shadow-2xl backdrop-blur-sm"
+                    >
+                      Login
+                    </Button>
+                  </motion.div>
                 </Link>
               </>
             )}
@@ -217,25 +267,28 @@ export default function Home() {
               <motion.div 
                 key={index} 
                 variants={itemVariants}
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.3 }}
+                whileHover={{ y: -12, scale: 1.03 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Card className={`card-healthcare h-full bg-card/95 backdrop-blur-xl border-white/30 shadow-2xl`}>
+                <Card className={`card-healthcare h-full bg-card/95 backdrop-blur-xl border-white/30 shadow-2xl overflow-hidden group`}>
                   <CardHeader>
                     <motion.div 
                       className={`w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/30 flex items-center justify-center mb-6 ${feature.color} shadow-xl`}
-                      whileHover={{ rotate: 360, scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
+                      whileHover={{ rotate: 360, scale: 1.15 }}
+                      transition={{ duration: 0.8, ease: "easeInOut" }}
                     >
-                      <Icon className="h-8 w-8" />
+                      <Icon className="h-8 w-8 transition-transform duration-300 group-hover:scale-110" />
                     </motion.div>
-                    <CardTitle className="text-2xl mb-3 text-foreground">{feature.title}</CardTitle>
+                    <CardTitle className="text-2xl mb-3 text-foreground transition-colors duration-300 group-hover:text-primary">
+                      {feature.title}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                    <CardDescription className="text-base leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-foreground">
                       {feature.description}
                     </CardDescription>
                   </CardContent>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 </Card>
               </motion.div>
             );
@@ -258,23 +311,27 @@ export default function Home() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="text-center"
+                className="text-center group"
               >
                 <motion.div 
                   className="flex justify-center mb-6"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
+                  whileHover={{ scale: 1.15, rotate: 10 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-2xl border border-white/30">
-                    <Icon className="h-10 w-10 text-white drop-shadow-lg" />
+                  <div className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-2xl border border-white/30 transition-all duration-500 group-hover:bg-white/30 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+                    <Icon className="h-10 w-10 text-white drop-shadow-lg transition-transform duration-300 group-hover:scale-110" />
                   </div>
                 </motion.div>
                 <motion.div 
                   className="text-5xl md:text-6xl font-bold text-white mb-3"
-                  initial={{ scale: 0.5 }}
-                  whileInView={{ scale: 1 }}
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: index * 0.15,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
                   style={{
                     textShadow: '0 4px 20px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3)'
                   }}
@@ -282,7 +339,7 @@ export default function Home() {
                   {stat.value}
                 </motion.div>
                 <div 
-                  className="text-lg text-white/90 font-medium"
+                  className="text-lg text-white/90 font-medium transition-all duration-300 group-hover:text-white group-hover:scale-105"
                   style={{
                     textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)'
                   }}
@@ -300,31 +357,65 @@ export default function Home() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="container mx-auto px-4 py-20 pb-32 relative z-10"
       >
-        <Card className="card-healthcare max-w-4xl mx-auto bg-card/95 backdrop-blur-xl border-white/30 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl" />
-          <CardHeader className="text-center pb-6 relative z-10">
-            <CardTitle className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-foreground">
-              Ready to Take Control of Your Health?
-            </CardTitle>
-            <CardDescription className="text-lg md:text-xl text-muted-foreground">
-              Join thousands of patients managing their healthcare with CareConnect
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex justify-center pt-4 relative z-10">
-            {!user && (
-              <Link to="/register">
-                <Button size="lg" className="btn-accent text-lg px-12 py-7 text-base font-semibold">
-                  Create Your Account
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-            )}
-          </CardContent>
-        </Card>
+        <motion.div
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Card className="card-healthcare max-w-4xl mx-auto bg-card/95 backdrop-blur-xl border-white/30 shadow-2xl relative overflow-hidden group">
+            <motion.div 
+              className="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.2, 0.3, 0.2]
+              }}
+              transition={{
+                duration: 5,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut"
+              }}
+            />
+            <motion.div 
+              className="absolute bottom-0 left-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl"
+              animate={{
+                scale: [1, 1.3, 1],
+                opacity: [0.2, 0.3, 0.2]
+              }}
+              transition={{
+                duration: 6,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+                delay: 1
+              }}
+            />
+            <CardHeader className="text-center pb-6 relative z-10">
+              <CardTitle className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+                Ready to Take Control of Your Health?
+              </CardTitle>
+              <CardDescription className="text-lg md:text-xl text-muted-foreground transition-colors duration-300 group-hover:text-foreground">
+                Join thousands of patients managing their healthcare with CareConnect
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex justify-center pt-4 relative z-10">
+              {!user && (
+                <Link to="/register">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Button size="lg" className="btn-accent text-lg px-12 py-7 text-base font-semibold">
+                      Create Your Account
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  </motion.div>
+                </Link>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
       </motion.section>
     </div>
   );
