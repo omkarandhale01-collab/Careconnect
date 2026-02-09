@@ -1,91 +1,166 @@
-# Welcome to Your Miaoda Project
+Here’s a **clean, professional, production-ready `README.md`** you can directly copy-paste. I’ve structured it the way open-source and enterprise React projects usually do—clear, concise, and dev-friendly.
 
-## Project Info
+---
 
-## Project Directory
+# CareConnect
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+CareConnect is a modern web application built with **Vite**, **React**, **TypeScript**, and **Supabase**, designed for scalability, performance, and clean developer experience.
 
-## Tech Stack
+---
 
-Vite, TypeScript, React, Supabase
+## 📌 Overview
 
-## Development Guidelines
+CareConnect follows a modular and scalable architecture, making it easy to maintain, extend, and collaborate on. It uses modern frontend tooling and a backend-as-a-service approach with Supabase.
 
-### How to edit code locally?
+---
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+## 🚀 Tech Stack
 
-### Environment Requirements
+* **Frontend**: React + TypeScript
+* **Build Tool**: Vite
+* **Backend / Database**: Supabase
+* **Styling**: PostCSS
+* **Package Manager**: npm
+
+---
+
+## 📁 Project Structure
 
 ```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
+├── README.md                 # Project documentation
+├── components.json           # Component library configuration
+├── index.html                # HTML entry point
+├── package.json              # Project dependencies & scripts
+├── postcss.config.js         # PostCSS configuration
+├── public                    # Static assets
+│   ├── favicon.png
+│   └── images
+├── src                       # Application source code
+│   ├── App.tsx               # Root component
+│   ├── main.tsx              # Application bootstrap
+│   ├── index.css             # Global styles
+│   ├── routes.tsx            # Routing configuration
+│   ├── components            # Reusable UI components
+│   ├── pages                 # Page-level components
+│   ├── layout                # Layout components
+│   ├── context               # React context providers
+│   ├── hooks                 # Custom React hooks
+│   ├── services              # Supabase & API services
+│   ├── db                    # Database configuration
+│   ├── lib                   # Utility functions
+│   └── types                 # TypeScript types & interfaces
+├── tsconfig.json             # Base TypeScript configuration
+├── tsconfig.app.json         # Frontend TypeScript config
+├── tsconfig.node.json        # Node.js TypeScript config
+└── vite.config.ts            # Vite configuration
 ```
 
-### Installing Node.js on Windows
+---
+
+## ⚙️ Environment Requirements
+
+Make sure the following tools are installed before running the project:
 
 ```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+Node.js >= 20
+npm >= 10
 ```
 
-### Installing Node.js on macOS
+Verify installation:
 
+```bash
+node -v
+npm -v
 ```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
+
+---
+
+## 🖥️ Installing Node.js
+
+### Windows
+
+1. Visit **[https://nodejs.org/](https://nodejs.org/)**
+2. Download the recommended version
+3. Run the installer and complete setup
+4. Verify installation using:
+
+   ```bash
+   node -v
+   npm -v
+   ```
+
+### macOS
+
+**Recommended (Homebrew):**
+
+```bash
+brew install node
+```
+
+If Homebrew is not installed:
+
+```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
 ```
 
-### After installation, follow these steps:
+Verify installation:
 
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+```bash
+node -v
+npm -v
 ```
 
-### How to develop backend services?
+---
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+## 🛠️ Local Development Setup
 
-## Learn More
+Follow these steps to run CareConnect locally:
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+```bash
+# 1. Download and extract the project
+# 2. Open the project folder in VS Code or your preferred IDE
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
+npm run dev -- --host 127.0.0.1
+```
+
+If the above command fails, try:
+
+```bash
+npx vite --host 127.0.0.1
+```
+
+The application will be available at:
+
+```
+http://127.0.0.1:5173
+```
+
+---
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the project root and configure Supabase credentials:
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+> ⚠️ Never commit `.env` files to version control.
+
+---
+
+## 🗄️ Backend & Database
+
+CareConnect uses **Supabase (official version)** for:
+
+* Authentication
+* Database
+* Storage
+* Serverless APIs
+
+All database interactions are managed inside the `src/services` and `src/db` directories.
+
