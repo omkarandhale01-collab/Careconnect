@@ -80,22 +80,38 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen gradient-bg hexagon-pattern relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+      
+      <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Welcome Section */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8"
         >
-          <div className="flex items-center space-x-3 mb-2">
-            <Heart className="h-8 w-8 text-primary fill-primary animate-heartbeat" />
-            <h1 className="text-4xl font-bold">
-              Welcome back, {profile?.full_name || user?.email?.split('@')[0]}!
+          <div className="flex items-center space-x-4 mb-3">
+            <motion.div
+              animate={{ 
+                scale: [1, 1.05, 1],
+                rotate: [0, 5, -5, 0]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut"
+              }}
+            >
+              <Heart className="h-10 w-10 text-primary fill-primary" />
+            </motion.div>
+            <h1 className="text-4xl md:text-5xl font-bold">
+              Welcome back, <span className="gradient-text-animated">{profile?.full_name || user?.email?.split('@')[0]}</span>!
             </h1>
           </div>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-lg ml-14">
             Here's an overview of your health information
           </p>
         </motion.div>
@@ -112,17 +128,31 @@ export default function Dashboard() {
             return (
               <motion.div key={index} variants={itemVariants}>
                 <Link to={stat.link}>
-                  <Card className="card-healthcare cursor-pointer">
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                      <CardTitle className="text-sm font-medium text-muted-foreground">
-                        {stat.title}
-                      </CardTitle>
-                      <Icon className={`h-5 w-5 ${stat.color}`} />
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-4xl font-bold">{stat.value}</div>
-                    </CardContent>
-                  </Card>
+                  <motion.div
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Card className="card-healthcare cursor-pointer bg-gradient-to-br from-card to-card/50 border-primary/20">
+                      <CardHeader className="flex flex-row items-center justify-between pb-3">
+                        <CardTitle className="text-sm font-medium text-muted-foreground">
+                          {stat.title}
+                        </CardTitle>
+                        <div className={`p-2 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10`}>
+                          <Icon className={`h-5 w-5 ${stat.color}`} />
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <motion.div 
+                          className="text-5xl font-bold gradient-text"
+                          initial={{ scale: 0.5 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 0.5, delay: index * 0.1 }}
+                        >
+                          {stat.value}
+                        </motion.div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 </Link>
               </motion.div>
             );
@@ -165,14 +195,14 @@ export default function Dashboard() {
                     {appointments.slice(0, 3).map((appointment) => (
                       <div
                         key={appointment.id}
-                        className="p-3 rounded-lg border border-border bg-card/50"
+                        className="p-4 rounded-xl border border-border bg-gradient-to-br from-card to-card/50 hover:border-primary/30 transition-smooth"
                       >
-                        <div className="font-medium">{appointment.doctor_name}</div>
-                        <div className="text-sm text-muted-foreground">
+                        <div className="font-semibold text-lg">{appointment.doctor_name}</div>
+                        <div className="text-sm text-muted-foreground mt-1">
                           {appointment.department} • {new Date(appointment.appointment_date).toLocaleDateString()}
                         </div>
-                        <div className="text-xs mt-1">
-                          <span className={`px-2 py-0.5 rounded-full ${
+                        <div className="mt-2">
+                          <span className={`status-badge ${
                             appointment.status === 'scheduled' ? 'bg-primary/10 text-primary' :
                             appointment.status === 'completed' ? 'bg-green-500/10 text-green-600' :
                             'bg-destructive/10 text-destructive'
@@ -225,14 +255,14 @@ export default function Dashboard() {
                     {prescriptions.filter(p => p.status === 'active').slice(0, 3).map((prescription) => (
                       <div
                         key={prescription.id}
-                        className="p-3 rounded-lg border border-border bg-card/50"
+                        className="p-4 rounded-xl border border-border bg-gradient-to-br from-card to-card/50 hover:border-accent/30 transition-smooth"
                       >
-                        <div className="font-medium">{prescription.medication_name}</div>
-                        <div className="text-sm text-muted-foreground">
+                        <div className="font-semibold text-lg">{prescription.medication_name}</div>
+                        <div className="text-sm text-muted-foreground mt-1">
                           {prescription.dosage} • {prescription.frequency}
                         </div>
                         {prescription.doctor_name && (
-                          <div className="text-xs text-muted-foreground mt-1">
+                          <div className="text-xs text-muted-foreground mt-2">
                             Prescribed by {prescription.doctor_name}
                           </div>
                         )}
@@ -254,35 +284,41 @@ export default function Dashboard() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
           className="mt-6"
         >
-          <Card className="card-healthcare">
+          <Card className="card-healthcare bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
             <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <User className="h-5 w-5 text-primary" />
+              <CardTitle className="text-2xl flex items-center space-x-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20">
+                  <User className="h-6 w-6 text-primary" />
+                </div>
                 <span>Profile Information</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <div className="text-sm text-muted-foreground">Email</div>
-                  <div className="font-medium">{profile?.email || 'Not set'}</div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-1">
+                  <div className="text-sm text-muted-foreground font-medium">Email</div>
+                  <div className="text-base font-semibold">{profile?.email || 'Not set'}</div>
                 </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Phone</div>
-                  <div className="font-medium">{profile?.phone || 'Not set'}</div>
+                <div className="space-y-1">
+                  <div className="text-sm text-muted-foreground font-medium">Phone</div>
+                  <div className="text-base font-semibold">{profile?.phone || 'Not set'}</div>
                 </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Date of Birth</div>
-                  <div className="font-medium">
+                <div className="space-y-1">
+                  <div className="text-sm text-muted-foreground font-medium">Date of Birth</div>
+                  <div className="text-base font-semibold">
                     {profile?.date_of_birth ? new Date(profile.date_of_birth).toLocaleDateString() : 'Not set'}
                   </div>
                 </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Account Type</div>
-                  <div className="font-medium capitalize">{profile?.role || 'User'}</div>
+                <div className="space-y-1">
+                  <div className="text-sm text-muted-foreground font-medium">Account Type</div>
+                  <div>
+                    <span className="status-badge bg-primary/10 text-primary capitalize">
+                      {profile?.role || 'User'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </CardContent>

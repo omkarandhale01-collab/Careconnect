@@ -39,31 +39,54 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern flex items-center justify-center p-4">
+    <div className="min-h-screen gradient-bg hexagon-pattern flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse" />
+      <div className="absolute bottom-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
+      
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-md relative z-10"
       >
-        <Card className="card-healthcare">
-          <CardHeader className="space-y-1 text-center">
-            <div className="flex justify-center mb-4">
-              <Heart className="h-12 w-12 text-primary fill-primary animate-heartbeat" />
-            </div>
-            <CardTitle className="text-3xl font-bold">Welcome Back</CardTitle>
-            <CardDescription>Login to access your health dashboard</CardDescription>
+        <Card className="card-healthcare bg-card/80 backdrop-blur-xl border-primary/30">
+          <CardHeader className="space-y-1 text-center pb-8">
+            <motion.div 
+              className="flex justify-center mb-6"
+              animate={{ 
+                scale: [1, 1.05, 1],
+                rotate: [0, 5, -5, 0]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut"
+              }}
+            >
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl" />
+                <Heart className="h-16 w-16 text-primary fill-primary relative z-10" />
+              </div>
+            </motion.div>
+            <CardTitle className="text-4xl font-bold">Welcome Back</CardTitle>
+            <CardDescription className="text-base">Login to access your health dashboard</CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <Alert variant="destructive">
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <Alert variant="destructive" className="border-destructive/50">
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                </motion.div>
               )}
               
               <div className="space-y-2">
-                <Label htmlFor="username">Username</Label>
+                <Label htmlFor="username" className="text-base font-medium">Username</Label>
                 <Input
                   id="username"
                   type="text"
@@ -71,12 +94,12 @@ export default function Login() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   disabled={loading}
-                  className="input-healthcare"
+                  className="input-healthcare h-12 text-base border-2 border-border focus:border-primary rounded-lg"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="text-base font-medium">Password</Label>
                 <Input
                   id="password"
                   type="password"
@@ -84,18 +107,18 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
-                  className="input-healthcare"
+                  className="input-healthcare h-12 text-base border-2 border-border focus:border-primary rounded-lg"
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full btn-primary"
+                className="w-full btn-primary h-12 text-base font-semibold"
                 disabled={loading}
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     Logging in...
                   </>
                 ) : (
@@ -104,10 +127,10 @@ export default function Login() {
               </Button>
             </form>
           </CardContent>
-          <CardFooter className="flex justify-center">
+          <CardFooter className="flex justify-center pb-8">
             <p className="text-sm text-muted-foreground">
               Don't have an account?{' '}
-              <Link to="/register" className="text-primary hover:underline font-medium">
+              <Link to="/register" className="text-primary hover:text-accent font-semibold transition-colors">
                 Register here
               </Link>
             </p>

@@ -70,20 +70,31 @@ export default function Prescriptions() {
   };
 
   const PrescriptionCard = ({ prescription }: { prescription: Prescription }) => (
-    <Card className="card-healthcare">
+    <Card className="card-healthcare bg-gradient-to-br from-card to-card/50 border-accent/20">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <CardTitle className="text-2xl flex items-center space-x-2">
-              <Pill className="h-6 w-6 text-accent" />
+            <CardTitle className="text-2xl flex items-center space-x-3">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+                className="p-2 rounded-lg bg-gradient-to-br from-accent/20 to-primary/20"
+              >
+                <Pill className="h-6 w-6 text-accent" />
+              </motion.div>
               <span>{prescription.medication_name}</span>
             </CardTitle>
-            <CardDescription className="text-base mt-1">
-              {prescription.dosage} • {prescription.frequency}
+            <CardDescription className="text-base mt-3 ml-12">
+              <span className="px-3 py-1 rounded-full bg-accent/10 text-accent text-sm font-medium mr-2">
+                {prescription.dosage}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+                {prescription.frequency}
+              </span>
             </CardDescription>
           </div>
           <div>
-            <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+            <span className={`status-badge ${
               prescription.status === 'active' ? 'bg-primary/10 text-primary' :
               prescription.status === 'completed' ? 'bg-green-500/10 text-green-600' :
               'bg-destructive/10 text-destructive'
@@ -94,45 +105,45 @@ export default function Prescriptions() {
         </div>
       </CardHeader>
       <CardContent>
-        <div className="grid md:grid-cols-2 gap-4 mb-4">
-          <div>
-            <div className="text-sm text-muted-foreground">Prescribed Date</div>
-            <div className="font-medium">
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          <div className="space-y-1">
+            <div className="text-sm text-muted-foreground font-medium">Prescribed Date</div>
+            <div className="text-base font-semibold">
               {new Date(prescription.prescribed_date).toLocaleDateString()}
             </div>
           </div>
           {prescription.end_date && (
-            <div>
-              <div className="text-sm text-muted-foreground">End Date</div>
-              <div className="font-medium">
+            <div className="space-y-1">
+              <div className="text-sm text-muted-foreground font-medium">End Date</div>
+              <div className="text-base font-semibold">
                 {new Date(prescription.end_date).toLocaleDateString()}
               </div>
             </div>
           )}
           {prescription.doctor_name && (
-            <div>
-              <div className="text-sm text-muted-foreground">Prescribed By</div>
-              <div className="font-medium">{prescription.doctor_name}</div>
+            <div className="space-y-1">
+              <div className="text-sm text-muted-foreground font-medium">Prescribed By</div>
+              <div className="text-base font-semibold">{prescription.doctor_name}</div>
             </div>
           )}
         </div>
         
         {prescription.instructions && (
-          <div className="mb-4">
-            <div className="text-sm text-muted-foreground mb-1">Instructions</div>
-            <div className="p-3 bg-secondary/50 rounded-lg text-sm">
+          <div className="mb-6">
+            <div className="text-sm text-muted-foreground font-medium mb-2">Instructions</div>
+            <div className="p-4 bg-gradient-to-br from-secondary/30 to-secondary/10 rounded-xl text-sm border border-border/50">
               {prescription.instructions}
             </div>
           </div>
         )}
 
         {prescription.status === 'active' && (
-          <div className="flex space-x-2">
+          <div className="flex space-x-3">
             <Button
               size="sm"
               variant="outline"
               onClick={() => handleStatusChange(prescription.id, 'completed')}
-              className="flex-1"
+              className="flex-1 border-2 hover:bg-green-500/10 hover:text-green-600 hover:border-green-500/30"
             >
               <CheckCircle className="h-4 w-4 mr-2" />
               Mark Completed
@@ -141,7 +152,7 @@ export default function Prescriptions() {
               size="sm"
               variant="outline"
               onClick={() => handleStatusChange(prescription.id, 'discontinued')}
-              className="flex-1 hover:bg-destructive hover:text-destructive-foreground"
+              className="flex-1 border-2 hover:bg-destructive hover:text-destructive-foreground hover:border-destructive"
             >
               <XCircle className="h-4 w-4 mr-2" />
               Discontinue
@@ -153,20 +164,30 @@ export default function Prescriptions() {
   );
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen gradient-bg hexagon-pattern relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      
+      <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-bold flex items-center space-x-3">
-            <Pill className="h-10 w-10 text-accent" />
-            <span>Prescriptions</span>
+          <h1 className="text-4xl md:text-5xl font-bold flex items-center space-x-3">
+            <motion.div
+              whileHover={{ rotate: 360, scale: 1.1 }}
+              transition={{ duration: 0.6 }}
+              className="p-3 rounded-2xl bg-gradient-to-br from-accent/20 to-primary/20"
+            >
+              <Pill className="h-10 w-10 text-accent" />
+            </motion.div>
+            <span className="gradient-text-animated">Prescriptions</span>
           </h1>
-          <p className="text-muted-foreground text-lg mt-2">
+          <p className="text-muted-foreground text-lg mt-2 ml-16">
             Track and manage your medications
           </p>
         </motion.div>

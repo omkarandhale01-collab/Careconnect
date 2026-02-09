@@ -113,6 +113,21 @@ All colors MUST be HSL.
 @layer utilities {
   .gradient-bg {
     background: linear-gradient(135deg, hsl(var(--background)), hsl(0 0% 100%));
+    position: relative;
+  }
+
+  .gradient-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, hsla(184, 100%, 23%, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, hsla(0, 100%, 71%, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, hsla(184, 80%, 50%, 0.03) 0%, transparent 60%);
+    pointer-events: none;
   }
 
   .gradient-text {
@@ -123,11 +138,24 @@ All colors MUST be HSL.
     color: transparent;
   }
 
+  .gradient-text-animated {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+
   .hexagon-pattern {
     background-image: 
-      radial-gradient(circle at 25% 25%, hsla(184, 100%, 23%, 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, hsla(0, 100%, 71%, 0.03) 0%, transparent 50%);
-    background-size: 100px 100px;
+      radial-gradient(circle at 25% 25%, hsla(184, 100%, 23%, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsla(0, 100%, 71%, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 50% 10%, hsla(184, 80%, 50%, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, hsla(0, 80%, 65%, 0.03) 0%, transparent 40%);
+    background-size: 120px 120px, 120px 120px, 80px 80px, 80px 80px;
+    background-position: 0 0, 60px 60px, 0 0, 40px 40px;
   }
 
   @keyframes heartbeat {
@@ -137,33 +165,162 @@ All colors MUST be HSL.
     75% { transform: scale(1.03); }
   }
 
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px hsla(var(--primary), 0.3); }
+    50% { box-shadow: 0 0 30px hsla(var(--primary), 0.5), 0 0 40px hsla(var(--accent), 0.3); }
+  }
+
   .animate-heartbeat {
     animation: heartbeat 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
   }
 
   .transition-smooth {
     transition: all 0.3s ease;
   }
+
+  .glass-effect {
+    background: hsla(0, 0%, 100%, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsla(0, 0%, 100%, 0.3);
+  }
+
+  .card-glow {
+    box-shadow: 
+      0 4px 6px -1px hsla(var(--primary), 0.1),
+      0 2px 4px -1px hsla(var(--primary), 0.06),
+      0 0 0 1px hsla(var(--primary), 0.05);
+  }
+
+  .card-glow:hover {
+    box-shadow: 
+      0 20px 25px -5px hsla(var(--primary), 0.15),
+      0 10px 10px -5px hsla(var(--primary), 0.08),
+      0 0 0 1px hsla(var(--primary), 0.1),
+      0 0 30px hsla(var(--accent), 0.1);
+  }
 }
 
 @layer components {
   .card-healthcare {
-    @apply bg-card border-2 border-primary rounded-xl p-6 transition-smooth;
+    @apply bg-card border-2 border-primary/20 rounded-xl p-6 transition-smooth relative overflow-hidden;
+    box-shadow: 
+      0 4px 6px -1px hsla(var(--primary), 0.1),
+      0 2px 4px -1px hsla(var(--primary), 0.06);
+  }
+
+  .card-healthcare::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
   .card-healthcare:hover {
-    @apply -translate-y-1 border-accent shadow-lg;
+    @apply -translate-y-2 border-primary/40;
+    box-shadow: 
+      0 20px 25px -5px hsla(var(--primary), 0.15),
+      0 10px 10px -5px hsla(var(--primary), 0.08),
+      0 0 30px hsla(var(--accent), 0.1);
+  }
+
+  .card-healthcare:hover::before {
+    opacity: 1;
   }
 
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth relative overflow-hidden;
+    box-shadow: 0 4px 14px 0 hsla(var(--primary), 0.4);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: hsla(0, 0%, 100%, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 hsla(var(--primary), 0.5);
   }
 
   .btn-accent {
-    @apply bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth;
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth relative overflow-hidden;
+    box-shadow: 0 4px 14px 0 hsla(var(--accent), 0.4);
+  }
+
+  .btn-accent::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: hsla(0, 0%, 100%, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-accent:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 hsla(var(--accent), 0.5);
   }
 
   .input-healthcare {
-    @apply border-b-2 border-input focus:border-primary transition-smooth;
+    @apply border-b-2 border-input focus:border-primary transition-smooth bg-transparent;
+    position: relative;
+  }
+
+  .input-healthcare:focus {
+    box-shadow: 0 2px 0 0 hsl(var(--primary));
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-sm font-medium transition-smooth;
+  }
+
+  .status-badge:hover {
+    transform: scale(1.05);
   }
 }

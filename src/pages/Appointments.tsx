@@ -132,21 +132,31 @@ export default function Appointments() {
   };
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen gradient-bg hexagon-pattern relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+      
+      <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-between mb-8"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4"
         >
           <div>
-            <h1 className="text-4xl font-bold flex items-center space-x-3">
-              <CalendarIcon className="h-10 w-10 text-primary" />
-              <span>Appointments</span>
+            <h1 className="text-4xl md:text-5xl font-bold flex items-center space-x-3">
+              <motion.div
+                whileHover={{ rotate: 360, scale: 1.1 }}
+                transition={{ duration: 0.6 }}
+                className="p-3 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20"
+              >
+                <CalendarIcon className="h-10 w-10 text-primary" />
+              </motion.div>
+              <span className="gradient-text-animated">Appointments</span>
             </h1>
-            <p className="text-muted-foreground text-lg mt-2">
+            <p className="text-muted-foreground text-lg mt-2 ml-16">
               Manage your medical appointments
             </p>
           </div>
@@ -267,13 +277,17 @@ export default function Appointments() {
           ) : appointments.length > 0 ? (
             appointments.map((appointment) => (
               <motion.div key={appointment.id} variants={itemVariants}>
-                <Card className="card-healthcare">
+                <Card className="card-healthcare bg-gradient-to-br from-card to-card/50 border-primary/20">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <CardTitle className="text-2xl">{appointment.doctor_name}</CardTitle>
-                        <CardDescription className="text-base mt-1">
-                          {appointment.department}
+                        <CardTitle className="text-2xl flex items-center space-x-2">
+                          <span>{appointment.doctor_name}</span>
+                        </CardTitle>
+                        <CardDescription className="text-base mt-2 flex items-center space-x-2">
+                          <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+                            {appointment.department}
+                          </span>
                         </CardDescription>
                       </div>
                       <div className="flex items-center space-x-2">
@@ -281,7 +295,7 @@ export default function Appointments() {
                           value={appointment.status}
                           onValueChange={(value) => handleStatusChange(appointment.id, value as any)}
                         >
-                          <SelectTrigger className="w-32">
+                          <SelectTrigger className="w-36 border-2">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -294,7 +308,7 @@ export default function Appointments() {
                           variant="outline"
                           size="icon"
                           onClick={() => handleDelete(appointment.id)}
-                          className="hover:bg-destructive hover:text-destructive-foreground"
+                          className="hover:bg-destructive hover:text-destructive-foreground hover:border-destructive transition-smooth"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -302,17 +316,17 @@ export default function Appointments() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <div className="text-sm text-muted-foreground">Date & Time</div>
-                        <div className="font-medium">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-1">
+                        <div className="text-sm text-muted-foreground font-medium">Date & Time</div>
+                        <div className="text-base font-semibold">
                           {new Date(appointment.appointment_date).toLocaleString()}
                         </div>
                       </div>
-                      <div>
-                        <div className="text-sm text-muted-foreground">Status</div>
+                      <div className="space-y-1">
+                        <div className="text-sm text-muted-foreground font-medium">Status</div>
                         <div>
-                          <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          <span className={`status-badge ${
                             appointment.status === 'scheduled' ? 'bg-primary/10 text-primary' :
                             appointment.status === 'completed' ? 'bg-green-500/10 text-green-600' :
                             'bg-destructive/10 text-destructive'
@@ -322,9 +336,9 @@ export default function Appointments() {
                         </div>
                       </div>
                       {appointment.notes && (
-                        <div className="md:col-span-2">
-                          <div className="text-sm text-muted-foreground">Notes</div>
-                          <div className="font-medium">{appointment.notes}</div>
+                        <div className="md:col-span-2 space-y-1">
+                          <div className="text-sm text-muted-foreground font-medium">Notes</div>
+                          <div className="p-3 bg-secondary/30 rounded-lg text-sm">{appointment.notes}</div>
                         </div>
                       )}
                     </div>

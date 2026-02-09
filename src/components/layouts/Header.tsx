@@ -23,20 +23,20 @@ export default function Header() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2 group">
             <motion.div
-              className="animate-heartbeat"
-              initial={{ scale: 1 }}
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              transition={{ duration: 0.3 }}
             >
               <Heart className="h-8 w-8 text-primary fill-primary" />
             </motion.div>
             <span className="text-2xl font-bold" style={{ fontFamily: 'Fira Sans, sans-serif' }}>
-              <span className="text-primary">Care</span>
-              <span className="text-accent">Connect</span>
+              <span className="text-primary group-hover:text-accent transition-colors">Care</span>
+              <span className="text-accent group-hover:text-primary transition-colors">Connect</span>
             </span>
           </Link>
 
@@ -48,7 +48,7 @@ export default function Header() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`flex items-center space-x-1 text-sm font-medium transition-smooth ${
+                  className={`flex items-center space-x-1 text-sm font-medium transition-smooth relative group ${
                     isActive(link.path)
                       ? 'text-primary'
                       : 'text-muted-foreground hover:text-primary'
@@ -56,6 +56,13 @@ export default function Header() {
                 >
                   <Icon className="h-4 w-4" />
                   <span>{link.name}</span>
+                  {isActive(link.path) && (
+                    <motion.div
+                      layoutId="activeNav"
+                      className="absolute -bottom-[21px] left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-accent"
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
                 </Link>
               );
             })}
