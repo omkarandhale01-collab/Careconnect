@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Heart, LogOut, User, LayoutDashboard, Calendar, Pill, FileText, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
-
+import ThemeToggle from '@/components/common/ThemeToggle';
 export default function Header() {
   const { user, profile, signOut } = useAuth();
   const location = useLocation();
@@ -69,7 +69,8 @@ export default function Header() {
           </nav>
 
           {/* Auth Buttons */}
-          <div className="hidden lg:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-2">
+            <ThemeToggle />
             {user ? (
               <>
                 <div className="flex items-center space-x-2 text-sm">
@@ -110,69 +111,72 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu */}
-          <Sheet>
-            <SheetTrigger asChild className="lg:hidden">
-              <Button variant="outline" size="icon">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-64">
-              <div className="flex flex-col space-y-4 mt-8">
-                {navLinks.map((link) => {
-                  const Icon = link.icon;
-                  return (
-                    <Link
-                      key={link.path}
-                      to={link.path}
-                      className={`flex items-center space-x-2 text-sm font-medium p-2 rounded-md transition-smooth ${
-                        isActive(link.path)
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-foreground hover:bg-secondary'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      <span>{link.name}</span>
-                    </Link>
-                  );
-                })}
-                
-                <div className="border-t border-border pt-4 mt-4">
-                  {user ? (
-                    <>
-                      <div className="flex items-center space-x-2 text-sm mb-4 p-2">
-                        <User className="h-4 w-4 text-primary" />
-                        <span className="text-muted-foreground">
-                          {profile?.full_name || user.email?.split('@')[0]}
-                        </span>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => signOut()}
-                        className="w-full"
+          <div className="flex lg:hidden items-center space-x-2">
+            <ThemeToggle />
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64">
+                <div className="flex flex-col space-y-4 mt-8">
+                  {navLinks.map((link) => {
+                    const Icon = link.icon;
+                    return (
+                      <Link
+                        key={link.path}
+                        to={link.path}
+                        className={`flex items-center space-x-2 text-sm font-medium p-2 rounded-md transition-smooth ${
+                          isActive(link.path)
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-foreground hover:bg-secondary'
+                        }`}
                       >
-                        <LogOut className="h-4 w-4 mr-2" />
-                        Logout
-                      </Button>
-                    </>
-                  ) : (
-                    <div className="space-y-2">
-                      <Link to="/login" className="block">
-                        <Button variant="outline" size="sm" className="w-full">
-                          Login
-                        </Button>
+                        <Icon className="h-4 w-4" />
+                        <span>{link.name}</span>
                       </Link>
-                      <Link to="/register" className="block">
-                        <Button size="sm" className="w-full btn-accent">
-                          Register
+                    );
+                  })}
+                  
+                  <div className="border-t border-border pt-4 mt-4">
+                    {user ? (
+                      <>
+                        <div className="flex items-center space-x-2 text-sm mb-4 p-2">
+                          <User className="h-4 w-4 text-primary" />
+                          <span className="text-muted-foreground">
+                            {profile?.full_name || user.email?.split('@')[0]}
+                          </span>
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => signOut()}
+                          className="w-full"
+                        >
+                          <LogOut className="h-4 w-4 mr-2" />
+                          Logout
                         </Button>
-                      </Link>
-                    </div>
-                  )}
+                      </>
+                    ) : (
+                      <div className="space-y-2">
+                        <Link to="/login" className="block">
+                          <Button variant="outline" size="sm" className="w-full">
+                            Login
+                          </Button>
+                        </Link>
+                        <Link to="/register" className="block">
+                          <Button size="sm" className="w-full btn-accent">
+                            Register
+                          </Button>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>

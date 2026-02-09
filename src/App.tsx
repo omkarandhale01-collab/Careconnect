@@ -6,6 +6,7 @@ import IntersectObserver from '@/components/common/IntersectObserver';
 import routes from './routes';
 
 import { AuthProvider } from '@/contexts/AuthContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import { RouteGuard } from '@/components/common/RouteGuard';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layouts/Header';
@@ -62,18 +63,20 @@ const AnimatedRoutes = () => {
 const App: React.FC = () => {
   return (
     <Router>
-      <AuthProvider>
-        <RouteGuard>
-          <IntersectObserver />
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
-              <AnimatedRoutes />
-            </main>
-          </div>
-          <Toaster />
-        </RouteGuard>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <RouteGuard>
+            <IntersectObserver />
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">
+                <AnimatedRoutes />
+              </main>
+            </div>
+            <Toaster />
+          </RouteGuard>
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   );
 };

@@ -25,6 +25,12 @@ Provide login options for three user roles:
 - Doctor
 - Patient
 
+### 2.5 Theme Mode
+Support three theme modes:
+- Dark Mode
+- Light Mode
+- System Default (automatically follows user's system preference)
+
 ## 3. Design Requirements
 
 ### 3.1 Typography
@@ -32,10 +38,18 @@ Provide login options for three user roles:
 - Secondary Font (UI elements): Fira Sans — clean and distinctive, excellent readability for forms and dashboards
 
 ### 3.2 Color Scheme
+
+#### Light Mode
 - Primary Color: Deep teal (#006d77) — evokes trust and calm
 - Accent Color: Coral (#ff6b6b) — energizing highlight for buttons and alerts
 - Background: Soft gradient (linear-gradient(135deg, #edf6f9, #ffffff)) — airy and clinical
 - Text Color: #073b4c
+
+#### Dark Mode
+- Primary Color: Light teal (#4db8c4)
+- Accent Color: Coral (#ff6b6b)
+- Background: Dark gradient (linear-gradient(135deg, #0a1929, #1a2332))
+- Text Color: #e0f4f7
 
 ### 3.3 Visual Elements
 - Layered gradient backgrounds with geometric hexagon patterns
@@ -51,6 +65,7 @@ Provide login options for three user roles:
 - Card hover effect: translateY(-5px) with border color change
 
 ### 3.5 Component Styling
-- Cards: White background with 2px solid primary color border, 12px border radius
+- Cards: White background (light mode) / Dark background (dark mode) with 2px solid primary color border, 12px border radius
 - Header: Primary color text with Fira Sans font, 2.5rem font size
 - Smooth transitions (0.3s ease) for interactive elements
+- Theme toggle button for switching between dark mode, light mode, and system default
