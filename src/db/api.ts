@@ -74,6 +74,35 @@ export const appointmentsApi = {
     return Array.isArray(data) ? data : [];
   },
 
+  getDoctorAppointments: async (doctorId: string, limit = 50): Promise<Appointment[]> => {
+    const { data, error } = await supabase
+      .from('appointments')
+      .select('*')
+      .eq('doctor_id', doctorId)
+      .order('appointment_date', { ascending: false })
+      .limit(limit);
+
+    if (error) {
+      console.error('Error fetching doctor appointments:', error);
+      return [];
+    }
+    return Array.isArray(data) ? data : [];
+  },
+
+  getAllDoctors: async (): Promise<Profile[]> => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('role', 'doctor')
+      .order('full_name', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching doctors:', error);
+      return [];
+    }
+    return Array.isArray(data) ? data : [];
+  },
+
   createAppointment: async (appointment: Omit<Appointment, 'id' | 'created_at' | 'updated_at'>): Promise<boolean> => {
     const { error } = await supabase
       .from('appointments')
@@ -100,7 +129,7 @@ export const appointmentsApi = {
   },
 
   deleteAppointment: async (id: string): Promise<boolean> => {
-    const { error } = await supabase
+    const { error} = await supabase
       .from('appointments')
       .delete()
       .eq('id', id);
@@ -128,6 +157,18 @@ export const prescriptionsApi = {
       return [];
     }
     return Array.isArray(data) ? data : [];
+  },
+
+  createPrescription: async (prescription: Omit<Prescription, 'id' | 'created_at' | 'updated_at'>): Promise<boolean> => {
+    const { error } = await supabase
+      .from('prescriptions')
+      .insert(prescription);
+
+    if (error) {
+      console.error('Error creating prescription:', error);
+      return false;
+    }
+    return true;
   },
 
   updatePrescriptionStatus: async (id: string, status: 'active' | 'completed' | 'discontinued'): Promise<boolean> => {
@@ -159,5 +200,17 @@ export const medicalRecordsApi = {
       return [];
     }
     return Array.isArray(data) ? data : [];
+  },
+
+  createMedicalRecord: async (record: Omit<MedicalRecord, 'id' | 'created_at' | 'updated_at'>): Promise<boolean> => {
+    const { error } = await supabase
+      .from('medical_records')
+      .insert(record);
+
+    if (error) {
+      console.error('Error creating medical record:', error);
+      return false;
+    }
+    return true;
   }
 };

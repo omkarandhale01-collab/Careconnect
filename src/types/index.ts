@@ -5,7 +5,7 @@ export interface Option {
   withCount?: boolean;
 }
 
-export type UserRole = 'user' | 'admin';
+export type UserRole = 'patient' | 'doctor' | 'admin';
 
 export interface Profile {
   id: string;
@@ -14,6 +14,12 @@ export interface Profile {
   full_name: string | null;
   date_of_birth: string | null;
   phone: string | null;
+  specialization?: string | null;
+  license_number?: string | null;
+  years_of_experience?: number | null;
+  bio?: string | null;
+  consultation_fee?: number | null;
+  available_days?: string[] | null;
   created_at: string;
   updated_at: string;
 }
@@ -21,9 +27,14 @@ export interface Profile {
 export interface Appointment {
   id: string;
   user_id: string;
+  doctor_id?: string | null;
   doctor_name: string;
   department: string;
   appointment_date: string;
+  time_slot?: string | null;
+  reason?: string | null;
+  patient_name?: string | null;
+  patient_phone?: string | null;
   status: 'scheduled' | 'completed' | 'cancelled';
   notes: string | null;
   created_at: string;

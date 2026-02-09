@@ -73,17 +73,31 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen gradient-bg hexagon-pattern relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background Video/Image */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0, 109, 119, 0.75), rgba(0, 109, 119, 0.85)), url('https://miaoda-site-img.s3cdn.medo.dev/images/KLing_60810661-dace-4806-899b-e48cd84aa2e0.jpg')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed'
+          }}
+        />
+        <div className="absolute inset-0 hexagon-pattern opacity-30" />
+      </div>
+
       {/* Decorative Elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-20 right-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none z-10" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none z-10" />
       
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="container mx-auto px-4 py-20 md:py-32 relative z-10"
+        className="container mx-auto px-4 py-20 md:py-32 relative z-20"
       >
         <div className="max-w-5xl mx-auto text-center">
           <motion.div

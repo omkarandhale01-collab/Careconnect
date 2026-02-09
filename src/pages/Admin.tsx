@@ -148,7 +148,7 @@ export default function Admin() {
               </CardHeader>
               <CardContent>
                 <div className="text-4xl font-bold">
-                  {profiles.filter(p => p.role === 'user').length}
+                  {profiles.filter(p => p.role === 'patient').length}
                 </div>
               </CardContent>
             </Card>

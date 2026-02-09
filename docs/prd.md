@@ -19,6 +19,12 @@ Users can monitor and manage their prescription medications.
 ### 2.3 Access Records
 Users can view and access their medical records.
 
+### 2.4 Login System
+Provide login options for three user roles:
+- Admin
+- Doctor
+- Patient
+
 ## 3. Design Requirements
 
 ### 3.1 Typography
@@ -33,6 +39,8 @@ Users can view and access their medical records.
 
 ### 3.3 Visual Elements
 - Layered gradient backgrounds with geometric hexagon patterns
+- Background images
+- Video transitions
 - Subtle parallax effect on scroll for depth
 - Avoid generic purple gradients and common fonts
 
