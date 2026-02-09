@@ -1,4 +1,6 @@
 /* stylelint-disable */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,74 +11,87 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --radius: 0.5rem;
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --radius: 0.75rem;
+    /* Deep teal primary (#006d77 = hsl(184, 100%, 23%)) */
+    --primary: 184 100% 23%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Coral accent (#ff6b6b = hsl(0, 100%, 71%)) */
+    --accent: 0 100% 71%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Soft gradient background (edf6f9 = hsl(194, 44%, 96%)) */
+    --background: 194 44% 96%;
+    /* Text color (#073b4c = hsl(196, 85%, 16%)) */
+    --foreground: 196 85% 16%;
+    
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 196 85% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 196 85% 16%;
+    
+    --secondary: 184 50% 85%;
+    --secondary-foreground: 184 100% 15%;
+    
+    --muted: 194 30% 90%;
+    --muted-foreground: 196 40% 40%;
+    
     --destructive: 0 84.2% 60.2%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --sidebar-background: 300 0% 98%;
-    --sidebar-foreground: 300 0% 4%;
-    --sidebar-primary: 330 0% 9%;
-    --sidebar-primary-foreground: 300 0% 98%;
-    --sidebar-accent: 300 0% 96%;
-    --sidebar-accent-foreground: 330 0% 9%;
-    --sidebar-border: 330 0% 90%;
-    --sidebar-ring: 0 0% 63%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 184 30% 80%;
+    --input: 184 30% 85%;
+    --ring: 184 100% 23%;
+    
+    --chart-1: 184 100% 23%;
+    --chart-2: 0 100% 71%;
+    --chart-3: 194 44% 60%;
+    --chart-4: 184 60% 50%;
+    --chart-5: 0 80% 60%;
+    
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 196 85% 16%;
+    --sidebar-primary: 184 100% 23%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 194 44% 92%;
+    --sidebar-accent-foreground: 184 100% 23%;
+    --sidebar-border: 184 30% 85%;
+    --sidebar-ring: 184 100% 23%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 330 0% 9%;
-    --sidebar-foreground: 300 0% 98%;
-    --sidebar-primary: 225 84% 49%;
-    --sidebar-primary-foreground: 300 0% 98%;
-    --sidebar-accent: 320 0% 15%;
-    --sidebar-accent-foreground: 300 0% 98%;
-    --sidebar-border: 300 50% 0% / 10%;
-    --sidebar-ring: 300 0% 45%;
-    --destructive-foreground: 210 40% 98%;
+    --background: 196 85% 8%;
+    --foreground: 194 44% 96%;
+    --card: 196 70% 12%;
+    --card-foreground: 194 44% 96%;
+    --popover: 196 70% 12%;
+    --popover-foreground: 194 44% 96%;
+    --primary: 184 80% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 196 50% 20%;
+    --secondary-foreground: 194 44% 96%;
+    --muted: 196 50% 18%;
+    --muted-foreground: 194 30% 70%;
+    --accent: 0 85% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 196 40% 25%;
+    --input: 196 40% 25%;
+    --ring: 184 80% 40%;
+    --chart-1: 184 80% 40%;
+    --chart-2: 0 85% 65%;
+    --chart-3: 194 50% 50%;
+    --chart-4: 184 60% 45%;
+    --chart-5: 0 75% 55%;
+    --sidebar-background: 196 70% 10%;
+    --sidebar-foreground: 194 44% 96%;
+    --sidebar-primary: 184 80% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 196 50% 18%;
+    --sidebar-accent-foreground: 194 44% 96%;
+    --sidebar-border: 196 40% 20%;
+    --sidebar-ring: 184 80% 40%;
   }
 }
 
@@ -87,5 +102,68 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Fira Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Serif', serif;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(0 0% 100%));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hexagon-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsla(184, 100%, 23%, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsla(0, 100%, 71%, 0.03) 0%, transparent 50%);
+    background-size: 100px 100px;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.03); }
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s ease;
+  }
+}
+
+@layer components {
+  .card-healthcare {
+    @apply bg-card border-2 border-primary rounded-xl p-6 transition-smooth;
+  }
+
+  .card-healthcare:hover {
+    @apply -translate-y-1 border-accent shadow-lg;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth;
+  }
+
+  .input-healthcare {
+    @apply border-b-2 border-input focus:border-primary transition-smooth;
   }
 }
